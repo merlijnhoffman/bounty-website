@@ -20,7 +20,7 @@ export function PhoneFrame({
     <div
       role="img"
       aria-label={label}
-      className={`relative aspect-[9/18.5] w-full overflow-hidden rounded-[2.4rem] border-[6px] border-line-light bg-bg shadow-glow ${className}`}
+      className={`relative aspect-[9/18.5] w-full overflow-hidden rounded-[2.4rem] border-[6px] border-[#2a2a2e] bg-[#111114] shadow-glow ${className}`}
     >
       <div className="absolute left-1/2 top-2 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-black" />
       <div className="h-full w-full pt-9">{children}</div>
@@ -39,7 +39,7 @@ export function RadarScreen({ locale }: { locale: Locale }) {
   return (
     <div className="flex h-full flex-col px-4 pb-5">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold tracking-wide text-ink">{s.radar}</span>
+        <span className="font-display text-sm font-bold italic text-ink">{s.radar}</span>
         <span className="flex items-center gap-1.5 rounded-full bg-live/15 px-2 py-0.5 text-[10px] font-bold text-live">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-live" />
           {s.live}
@@ -57,7 +57,7 @@ export function RadarScreen({ locale }: { locale: Locale }) {
           className="absolute inset-0 animate-sweep rounded-full"
           style={{
             background:
-              "conic-gradient(from 0deg, rgba(245,158,11,0.35), rgba(245,158,11,0) 28%, rgba(245,158,11,0) 100%)",
+              "conic-gradient(from 0deg, rgba(250,176,28,0.35), rgba(250,176,28,0) 28%, rgba(250,176,28,0) 100%)",
           }}
         />
         {dots.map((d, i) => (
@@ -71,7 +71,7 @@ export function RadarScreen({ locale }: { locale: Locale }) {
       </div>
 
       <div className="rounded-xl border border-line bg-card px-3 py-2.5 text-center">
-        <p className="text-lg font-black text-amber">4</p>
+        <p className="font-display text-xl font-bold italic text-amber">4</p>
         <p className="text-[11px] text-ink-2">{s.nearby}</p>
       </div>
     </div>
@@ -120,12 +120,50 @@ export function PrizeScreen({ locale }: { locale: Locale }) {
         className="mt-2 h-auto w-[78%]"
         sizes="200px"
       />
-      <p className="text-4xl font-black tracking-tight text-amber">€1,250</p>
+      <p className="font-display text-4xl font-bold italic text-amber">€1,250</p>
       <p className="text-[11px] text-ink-2">
         <strong className="text-ink">112</strong> {s.hunters}
       </p>
       <div className="mt-auto w-full rounded-xl border border-line bg-card px-3 py-2 text-[11px] text-ink-2">
         €250 + €10 × 100
+      </div>
+    </div>
+  );
+}
+
+const huntLabels = {
+  en: { sub: "Urban scavenger hunt", next: "Next hunt", location: "Location", country: "Spain", starts: "Starts in" },
+  nl: { sub: "Urban scavenger hunt", next: "Volgende jacht", location: "Locatie", country: "Spanje", starts: "Begint over" },
+} as const;
+
+/** Mirrors the app's home screen: BOUNTY title + amber "next hunt" card. */
+export function HuntScreen({ locale }: { locale: Locale }) {
+  const l = huntLabels[locale] ?? huntLabels.en;
+  return (
+    <div className="flex h-full flex-col px-3 pb-4 text-center">
+      <p className="font-display text-2xl font-bold italic tracking-[0.12em] text-ink">BOUNTY</p>
+      <p className="mt-0.5 text-[7px] font-semibold uppercase tracking-[0.3em] text-ink-2">{l.sub}</p>
+
+      <div className="mt-3 flex flex-1 flex-col rounded-2xl bg-amber-card p-2.5">
+        <div className="flex items-center justify-between">
+          <span className="rounded-full bg-alert px-2 py-0.5 text-[7px] font-black uppercase tracking-[0.2em] text-white">
+            {l.next}
+          </span>
+          <span className="rounded-full bg-black/25 px-2 py-0.5 font-display text-[10px] font-bold italic text-white">
+            €1,250
+          </span>
+        </div>
+        <p className="mt-3 text-[7px] font-bold uppercase tracking-[0.3em] text-white/60">{l.location}</p>
+        <p className="font-display text-2xl font-bold italic text-white">Madrid</p>
+        <p className="text-[9px] font-semibold text-white/80">{l.country}</p>
+        <div className="mt-3 rounded-xl border border-black/10 bg-black/25 py-2">
+          <p className="text-[7px] font-bold uppercase tracking-[0.3em] text-white/60">{l.starts}</p>
+          <p className="mt-0.5 text-sm font-black tabular-nums text-white">02d 14h 37m</p>
+        </div>
+        <div className="mt-auto rounded-xl bg-black/25 px-2 py-2 text-left">
+          <p className="font-display text-[10px] font-bold italic text-white">✓ Ticket</p>
+          <div className="mt-1 h-1 w-2/3 rounded-full bg-white/30" />
+        </div>
       </div>
     </div>
   );
