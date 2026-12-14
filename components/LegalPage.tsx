@@ -13,8 +13,8 @@ export function LegalPage({
 }) {
   return (
     <main id="main" className="container-x max-w-3xl py-14 lg:py-20">
-      <p className="text-xs font-bold uppercase tracking-widest text-amber">BOUNTY</p>
-      <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">{title}</h1>
+      <p className="eyebrow">BOUNTY</p>
+      <h1 className="display mt-3 text-4xl sm:text-5xl">{title}</h1>
       {updated && (
         <p className="mt-3 text-sm text-ink-3">
           Last updated: <time dateTime={SITE.legalUpdatedISO}>{SITE.legalUpdated}</time>

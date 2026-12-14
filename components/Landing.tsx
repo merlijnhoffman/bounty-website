@@ -1,8 +1,40 @@
+import Image from "next/image";
 import Link from "next/link";
 import { content, type Locale } from "@/lib/content";
 import { LINKS, SITE, absoluteUrl } from "@/lib/config";
 import { StoreBadge } from "./StoreBadge";
-import { ClueScreen, PhoneFrame, PrizeScreen, RadarScreen } from "./Screens";
+import { HuntScreen, PhoneFrame, PrizeScreen, RadarScreen } from "./Screens";
+
+const stepIcons = [
+  // gear up
+  <path key="g" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />,
+  // lock in
+  <path key="l" d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />,
+  // clues
+  <path key="e" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />,
+  // trophy
+  <path key="t" d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4" />,
+];
+
+function SpeedLine({ className = "w-16" }: { className?: string }) {
+  return (
+    <span aria-hidden="true" className={`speed-line ${className}`}>
+      <span />
+      <span />
+      <span />
+    </span>
+  );
+}
+
+function SectionHeading({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
+  return (
+    <div>
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 className="section-head display mt-4 max-w-2xl text-3xl sm:text-5xl">{title}</h2>
+      {sub && <p className="mt-4 max-w-xl text-ink-2">{sub}</p>}
+    </div>
+  );
+}
 
 const featureIcons = [
   // radar
@@ -77,20 +109,25 @@ export function Landing({ locale }: { locale: Locale }) {
       <section className="relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-amber/15 blur-[120px]"
+          className="pointer-events-none absolute -right-40 -top-40 h-[620px] w-[620px] rounded-full bg-amber/20 blur-[140px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:linear-gradient(#fab01c_1px,transparent_1px),linear-gradient(90deg,#fab01c_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_30%_30%,black,transparent_70%)]"
         />
         <div className="container-x relative grid items-center gap-14 pb-20 pt-14 lg:grid-cols-[1.05fr_1fr] lg:pb-28 lg:pt-24">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-amber/30 bg-amber/10 px-3.5 py-1.5 text-xs font-semibold text-amber">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber" />
+            <p className="inline-flex items-center gap-2 rounded-full bg-alert px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.25em] text-white">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
               {t.hero.eyebrow}
             </p>
-            <h1 className="mt-6 text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="display mt-7 text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
               <span className="sr-only">BOUNTY — </span>
               {t.hero.line1}
               <br />
               <span className="text-amber">{t.hero.line2}</span>
             </h1>
+            <SpeedLine className="mt-6 w-28" />
             <p className="mt-6 max-w-xl text-lg leading-8 text-ink-2">{t.hero.sub}</p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <StoreBadge locale={locale} />
@@ -100,10 +137,10 @@ export function Landing({ locale }: { locale: Locale }) {
             </div>
             <p className="mt-4 text-xs text-ink-3">{t.hero.note}</p>
 
-            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-8">
+            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-3">
               {t.stats.map((s) => (
-                <div key={s.t}>
-                  <dt className="text-2xl font-black text-ink">{s.t}</dt>
+                <div key={s.t} className="rounded-2xl border border-line bg-card/70 p-4">
+                  <dt className="display text-2xl text-amber">{s.t}</dt>
                   <dd className="mt-1 text-xs leading-5 text-ink-3">{s.d}</dd>
                 </div>
               ))}
@@ -112,13 +149,13 @@ export function Landing({ locale }: { locale: Locale }) {
 
           <div className="relative mx-auto flex w-full max-w-[560px] items-center justify-center">
             <div className="hidden w-[30%] translate-y-10 -rotate-3 opacity-90 sm:block">
-              <PhoneFrame label={`${t.hero.mockupLabel}: ${t.screens.clue}`}>
-                <ClueScreen locale={locale} />
+              <PhoneFrame label={`${t.hero.mockupLabel}: ${t.screens.radar}`}>
+                <RadarScreen locale={locale} />
               </PhoneFrame>
             </div>
             <div className="z-10 w-[58%] sm:mx-[-4%] sm:w-[40%]">
-              <PhoneFrame label={`${t.hero.mockupLabel}: ${t.screens.radar}`}>
-                <RadarScreen locale={locale} />
+              <PhoneFrame label={`${t.hero.mockupLabel}: BOUNTY`}>
+                <HuntScreen locale={locale} />
               </PhoneFrame>
             </div>
             <div className="ml-[-8%] w-[40%] translate-y-8 rotate-3 opacity-90 sm:ml-0 sm:w-[30%]">
@@ -131,19 +168,23 @@ export function Landing({ locale }: { locale: Locale }) {
       </section>
 
       {/* ───────── How it works ───────── */}
-      <section id="how" className="scroll-mt-28 border-t border-line bg-surface/40 py-20 lg:py-28">
+      <section id="how" className="scroll-mt-28 border-t border-line bg-surface/50 py-20 lg:py-28">
         <div className="container-x">
-          <p className="text-xs font-bold uppercase tracking-widest text-amber">{t.how.eyebrow}</p>
-          <h2 className="mt-3 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">{t.how.title}</h2>
-          <p className="mt-4 max-w-xl text-ink-2">{t.how.sub}</p>
+          <SectionHeading eyebrow={t.how.eyebrow} title={t.how.title} sub={t.how.sub} />
 
           <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {t.how.steps.map((s, i) => (
-              <li key={s.t} className="card relative">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber text-lg font-black text-bg">
-                  {i + 1}
+              <li key={s.t} className="card relative overflow-hidden">
+                <span
+                  aria-hidden="true"
+                  className="display pointer-events-none absolute -right-2 -top-4 text-[7rem] leading-none text-amber/[0.08]"
+                >
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-5 text-lg font-bold">{s.t}</h3>
+                <span className="icon-tile relative">
+                  <Icon>{stepIcons[i % stepIcons.length]}</Icon>
+                </span>
+                <h3 className="display relative mt-5 text-xl">{s.t}</h3>
                 <p className="mt-2 text-sm leading-6 text-ink-2">{s.d}</p>
               </li>
             ))}
@@ -154,25 +195,23 @@ export function Landing({ locale }: { locale: Locale }) {
       {/* ───────── Features ───────── */}
       <section id="features" className="scroll-mt-28 py-20 lg:py-28">
         <div className="container-x">
-          <p className="text-xs font-bold uppercase tracking-widest text-amber">{t.features.eyebrow}</p>
-          <h2 className="mt-3 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">{t.features.title}</h2>
-          <p className="mt-4 max-w-xl text-ink-2">{t.features.sub}</p>
+          <SectionHeading eyebrow={t.features.eyebrow} title={t.features.title} sub={t.features.sub} />
 
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {t.features.items.map((f, i) => (
               <li key={f.t} className="card transition hover:border-amber/40">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber/10 text-amber">
+                <span className="icon-tile">
                   <Icon>{featureIcons[i]}</Icon>
                 </span>
-                <h3 className="mt-5 text-lg font-bold">{f.t}</h3>
+                <h3 className="display mt-5 text-xl">{f.t}</h3>
                 <p className="mt-2 text-sm leading-6 text-ink-2">{f.d}</p>
               </li>
             ))}
           </ul>
 
-          <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-5 rounded-3xl border border-line bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="text-lg font-bold">{t.languages.title}</h3>
+              <h3 className="display text-xl">{t.languages.title}</h3>
               <p className="mt-1 text-sm text-ink-2">{t.languages.sub}</p>
             </div>
             <ul className="flex flex-wrap gap-2" aria-label={t.languages.title}>
@@ -190,11 +229,10 @@ export function Landing({ locale }: { locale: Locale }) {
       </section>
 
       {/* ───────── FAQ ───────── */}
-      <section id="faq" className="scroll-mt-28 border-t border-line bg-surface/40 py-20 lg:py-28">
+      <section id="faq" className="scroll-mt-28 border-t border-line bg-surface/50 py-20 lg:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-amber">{t.faq.eyebrow}</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{t.faq.title}</h2>
+            <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} />
             <p className="mt-4 text-sm text-ink-2">
               <Link href={LINKS.support} className="text-amber underline underline-offset-2 hover:text-amber-light">
                 {t.footer.support}
@@ -212,12 +250,12 @@ export function Landing({ locale }: { locale: Locale }) {
 
           <div className="space-y-3">
             {t.faq.items.map((f) => (
-              <details key={f.q} className="group rounded-2xl border border-line bg-surface open:border-amber/40">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 text-left font-semibold marker:hidden [&::-webkit-details-marker]:hidden">
+              <details key={f.q} className="group rounded-3xl border border-line bg-card open:border-amber/40">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 text-left font-bold marker:hidden [&::-webkit-details-marker]:hidden">
                   <span>{f.q}</span>
                   <span
                     aria-hidden="true"
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-card text-lg leading-none text-amber transition group-open:rotate-45"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-amber/30 bg-amber/10 text-lg leading-none text-amber transition group-open:rotate-45"
                   >
                     +
                   </span>
@@ -232,13 +270,18 @@ export function Landing({ locale }: { locale: Locale }) {
       {/* ───────── Download CTA ───────── */}
       <section id="download" className="scroll-mt-28 py-20 lg:py-28">
         <div className="container-x">
-          <div className="relative overflow-hidden rounded-3xl border border-amber/30 bg-gradient-to-br from-amber/15 via-surface to-surface px-6 py-14 text-center sm:px-12">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber/20 blur-[90px]"
+          <div className="relative overflow-hidden rounded-[2rem] bg-amber-card px-6 py-14 text-center shadow-glow-lg sm:px-12">
+            <Image
+              src="/logo.png"
+              alt=""
+              width={1000}
+              height={901}
+              sizes="160px"
+              className="pointer-events-none absolute -bottom-10 -right-8 hidden w-56 rotate-[-8deg] opacity-20 mix-blend-multiply sm:block"
             />
-            <h2 className="relative text-3xl font-black tracking-tight sm:text-5xl">{t.cta.title}</h2>
-            <p className="relative mx-auto mt-4 max-w-xl text-ink-2">{t.cta.sub}</p>
+            <p className="relative text-xs font-black uppercase tracking-[0.3em] text-bg/60">BOUNTY</p>
+            <h2 className="display relative mt-3 text-4xl text-white drop-shadow-sm sm:text-6xl">{t.cta.title}</h2>
+            <p className="relative mx-auto mt-4 max-w-xl font-medium text-bg/75">{t.cta.sub}</p>
             <div className="relative mt-8 flex justify-center">
               <StoreBadge locale={locale} />
             </div>

@@ -14,29 +14,21 @@ export function Header({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-amber focus:px-4 focus:py-2 focus:text-bg"
       >
         {locale === "nl" ? "Ga naar inhoud" : "Skip to content"}
       </a>
-      <div className="container-x flex h-16 items-center justify-between gap-4">
-        <Link href={home} className="flex items-center gap-2.5" aria-label="BOUNTY home">
-          <Image
-            src="/icon-512.png"
-            alt=""
-            width={32}
-            height={32}
-            className="h-8 w-8 rounded-lg"
-            priority
-          />
-          <span className="text-lg font-black tracking-wide">BOUNTY</span>
+      <div className="container-x flex h-[72px] items-center justify-between gap-4">
+        <Link href={home} className="flex items-center" aria-label="BOUNTY home">
+          <Image src="/logo.png" alt="" width={1000} height={901} className="h-11 w-auto" sizes="60px" priority />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="text-sm text-ink-2 transition hover:text-ink">
+            <Link key={l.href} href={l.href} className="text-sm font-semibold text-ink-2 transition hover:text-amber">
               {l.label}
             </Link>
           ))}
@@ -44,7 +36,7 @@ export function Header({ locale }: { locale: Locale }) {
 
         <div className="flex items-center gap-3">
           <div
-            className="flex items-center rounded-lg border border-line bg-surface p-0.5 text-xs font-semibold"
+            className="flex items-center rounded-xl border border-line bg-card p-0.5 text-xs font-bold"
             role="group"
             aria-label={t.footer.language}
           >
@@ -53,7 +45,7 @@ export function Header({ locale }: { locale: Locale }) {
               hrefLang="en"
               lang="en"
               aria-current={locale === "en" ? "true" : undefined}
-              className={`rounded-md px-2.5 py-1.5 ${
+              className={`rounded-[10px] px-2.5 py-1.5 ${
                 locale === "en" ? "bg-amber text-bg" : "text-ink-2 hover:text-ink"
               }`}
             >
@@ -64,7 +56,7 @@ export function Header({ locale }: { locale: Locale }) {
               hrefLang="nl"
               lang="nl"
               aria-current={locale === "nl" ? "true" : undefined}
-              className={`rounded-md px-2.5 py-1.5 ${
+              className={`rounded-[10px] px-2.5 py-1.5 ${
                 locale === "nl" ? "bg-amber text-bg" : "text-ink-2 hover:text-ink"
               }`}
             >

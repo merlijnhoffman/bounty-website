@@ -8,7 +8,7 @@
 
 html {
   scroll-behavior: smooth;
-  background: #0c0c0e;
+  background: #020204;
 }
 
 body {
@@ -16,11 +16,11 @@ body {
 }
 
 ::selection {
-  background: rgba(245, 158, 11, 0.35);
+  background: rgba(250, 176, 28, 0.35);
 }
 
 :focus-visible {
-  outline: 2px solid #f59e0b;
+  outline: 2px solid #fab01c;
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -43,13 +43,41 @@ body {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-amber px-6 py-3.5 text-sm font-bold text-bg transition hover:bg-amber-light active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-amber px-6 py-3.5 text-sm font-bold text-bg shadow-glow transition hover:bg-amber-light active:scale-[0.98];
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line-light bg-surface px-6 py-3.5 text-sm font-semibold text-ink transition hover:border-amber hover:text-amber;
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-line-light bg-card px-6 py-3.5 text-sm font-semibold text-ink transition hover:border-amber hover:text-amber;
   }
   .card {
-    @apply rounded-2xl border border-line bg-surface p-6;
+    @apply rounded-3xl border border-line bg-card p-6;
+  }
+  /* Brand headline: Chakra Petch Bold Italic, like the app's titles */
+  .display {
+    @apply font-display font-bold italic;
+    letter-spacing: 0.01em;
+  }
+  /* Wide-tracked uppercase label (LOCATION / STARTS IN in the app) */
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.3em] text-amber;
+  }
+  /* Section heading with the app's amber left bar */
+  .section-head {
+    @apply relative pl-5;
+  }
+  .section-head::before {
+    content: "";
+    @apply absolute bottom-1 left-0 top-1 w-1 rounded-full bg-amber;
+  }
+  /* Three skewed bars, from the logo's speed lines */
+  .speed-line {
+    @apply flex h-[3px] gap-[3px];
+    transform: skewX(-24deg);
+  }
+  .speed-line > span:nth-child(1) { @apply w-1 bg-amber/50; }
+  .speed-line > span:nth-child(2) { @apply w-2 bg-amber/80; }
+  .speed-line > span:nth-child(3) { @apply flex-1 bg-amber; }
+  .icon-tile {
+    @apply flex h-12 w-12 items-center justify-center rounded-2xl border border-amber/30 bg-amber/10 text-amber;
   }
   .input {
     @apply w-full rounded-xl border border-line-light bg-card px-4 py-3 text-sm text-ink placeholder:text-ink-3 focus:border-amber focus:outline-none;
@@ -59,7 +87,7 @@ body {
   }
   /* :where() keeps specificity at 0 so utility classes inside legal pages (forms, cards) still win */
   .prose-legal :where(h2) {
-    @apply mt-12 mb-3 text-xl font-bold text-ink;
+    @apply mt-12 mb-3 font-display text-2xl font-bold italic text-ink;
   }
   .prose-legal :where(h3) {
     @apply mt-6 mb-2 text-base font-semibold text-ink;
@@ -71,7 +99,7 @@ body {
     @apply my-3 list-disc space-y-2 pl-6 leading-7 text-ink-2;
   }
   .prose-legal :where(li)::marker {
-    color: #f59e0b;
+    color: #fab01c;
   }
   .prose-legal :where(a:not(.btn-primary, .btn-ghost)) {
     @apply text-amber underline underline-offset-2 hover:text-amber-light;
