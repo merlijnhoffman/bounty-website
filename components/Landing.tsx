@@ -3,7 +3,7 @@ import Link from "next/link";
 import { content, type Locale } from "@/lib/content";
 import { LINKS, SITE, absoluteUrl } from "@/lib/config";
 import { StoreBadge } from "./StoreBadge";
-import { HuntScreen, PhoneFrame, PrizeScreen, RadarScreen } from "./Screens";
+
 
 const stepIcons = [
   // gear up
@@ -107,6 +107,15 @@ export function Landing({ locale }: { locale: Locale }) {
 
       {/* ───────── Hero ───────── */}
       <section className="relative overflow-hidden">
+        <Image
+          src="/madrid-night.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="pointer-events-none object-cover object-center opacity-25 [mask-image:linear-gradient(to_bottom,black_20%,transparent_95%)]"
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-bg/30" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-40 -top-40 h-[620px] w-[620px] rounded-full bg-amber/20 blur-[140px]"
@@ -117,8 +126,8 @@ export function Landing({ locale }: { locale: Locale }) {
         />
         <div className="container-x relative grid items-center gap-14 pb-20 pt-14 lg:grid-cols-[1.05fr_1fr] lg:pb-28 lg:pt-24">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-alert px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.25em] text-white">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-line-light bg-card/80 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.3em] text-ink-2 backdrop-blur">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-alert shadow-[0_0_8px_#FF3B30]" />
               {t.hero.eyebrow}
             </p>
             <h1 className="display mt-7 text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
@@ -148,20 +157,36 @@ export function Landing({ locale }: { locale: Locale }) {
           </div>
 
           <div className="relative mx-auto flex w-full max-w-[560px] items-center justify-center">
-            <div className="hidden w-[30%] translate-y-10 -rotate-3 opacity-90 sm:block">
-              <PhoneFrame label={`${t.hero.mockupLabel}: ${t.screens.radar}`}>
-                <RadarScreen locale={locale} />
-              </PhoneFrame>
+            <div className="hidden w-[31%] translate-y-12 -rotate-6 sm:block">
+              <Image
+                src="/screens/clues.png"
+                alt={`${t.hero.mockupLabel}: ${t.screens.clue}`}
+                width={600}
+                height={1298}
+                sizes="180px"
+                className="h-auto w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.8)]"
+              />
             </div>
-            <div className="z-10 w-[58%] sm:mx-[-4%] sm:w-[40%]">
-              <PhoneFrame label={`${t.hero.mockupLabel}: BOUNTY`}>
-                <HuntScreen locale={locale} />
-              </PhoneFrame>
+            <div className="z-10 w-[62%] sm:mx-[-5%] sm:w-[42%]">
+              <Image
+                src="/screens/home.png"
+                alt={`${t.hero.mockupLabel}: BOUNTY Madrid`}
+                width={600}
+                height={1298}
+                priority
+                sizes="(min-width: 640px) 240px, 60vw"
+                className="h-auto w-full drop-shadow-[0_40px_60px_rgba(0,0,0,0.85)]"
+              />
             </div>
-            <div className="ml-[-8%] w-[40%] translate-y-8 rotate-3 opacity-90 sm:ml-0 sm:w-[30%]">
-              <PhoneFrame label={`${t.hero.mockupLabel}: ${t.screens.prize}`}>
-                <PrizeScreen locale={locale} />
-              </PhoneFrame>
+            <div className="ml-[-10%] w-[40%] translate-y-10 rotate-6 sm:ml-0 sm:w-[31%]">
+              <Image
+                src="/screens/radar.png"
+                alt={`${t.hero.mockupLabel}: ${t.screens.radar}`}
+                width={600}
+                height={1298}
+                sizes="(min-width: 640px) 180px, 40vw"
+                className="h-auto w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.8)]"
+              />
             </div>
           </div>
         </div>
@@ -190,6 +215,27 @@ export function Landing({ locale }: { locale: Locale }) {
             ))}
           </ol>
         </div>
+      </section>
+
+      {/* ───────── Inside the app ───────── */}
+      <section id="screens" className="scroll-mt-28 overflow-hidden py-20 lg:py-28">
+        <div className="container-x">
+          <SectionHeading eyebrow={t.gallery.eyebrow} title={t.gallery.title} sub={t.gallery.sub} />
+        </div>
+        <ul className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 sm:px-8 lg:px-[max(2rem,calc((100vw-72rem)/2+2rem))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <li key={n} className="w-[62vw] max-w-[260px] shrink-0 snap-center sm:w-[240px]">
+              <Image
+                src={`/screens/slide-${n}.jpg`}
+                alt={`${t.hero.mockupLabel} ${n}`}
+                width={645}
+                height={1398}
+                sizes="260px"
+                className="h-auto w-full rounded-[1.6rem] border border-line"
+              />
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* ───────── Features ───────── */}
