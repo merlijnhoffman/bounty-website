@@ -18,6 +18,7 @@ export type Content = {
   };
   stats: Item[];
   how: { eyebrow: string; title: string; sub: string; steps: Item[] };
+  gallery: { eyebrow: string; title: string; sub: string };
   features: { eyebrow: string; title: string; sub: string; items: Item[] };
   languages: { title: string; sub: string };
   faq: { eyebrow: string; title: string; items: Faq[] };
@@ -54,9 +55,9 @@ export const content: Record<Locale, Content> = {
     htmlLang: "en",
     homePath: "/",
     meta: {
-      title: "BOUNTY — Hunt the city. Win the pot.",
+      title: "BOUNTY — Find the Bounty. Win the pot.",
       description:
-        "BOUNTY is a real-world city treasure hunt for iPhone. Buy a ticket, follow GPS clues across the city, spot other hunters on a live radar and win the growing prize pool.",
+        "BOUNTY is a real-world city hunt for iPhone. Someone is hiding in plain sight: follow live clues, stay inside the shrinking zone, spot other hunters on the radar and be the first to find the Bounty.",
     },
     nav: {
       how: "How it works",
@@ -66,12 +67,12 @@ export const content: Record<Locale, Content> = {
       menu: "Menu",
     },
     hero: {
-      eyebrow: "Live city treasure hunt · iOS",
-      line1: "Hunt the city.",
+      eyebrow: "Live now · Madrid",
+      line1: "Find the Bounty.",
       line2: "Win the pot.",
-      sub: "BOUNTY turns your city into a live game. Follow GPS clues across a hidden zone, see other hunters on the radar, and race for a prize pool that grows with every ticket sold.",
+      sub: "Someone in your city is hiding in plain sight. Follow live clues, stay inside the shrinking zone and be the first to find the Bounty. The prize pool grows with every ticket sold.",
       note: "Free to download. A ticket is bought once per event.",
-      mockupLabel: "Illustrative app screens",
+      mockupLabel: "App screen",
     },
     stats: [
       { t: "1 ticket", d: "One-time purchase per event" },
@@ -89,17 +90,22 @@ export const content: Record<Locale, Content> = {
         },
         {
           t: "Get the clues",
-          d: "When the event goes live, clues unlock inside a defined zone. Each one points you closer to the target.",
+          d: "When the hunt goes live, the zone appears on your map and clues drop in real time: photos, audio and text.",
         },
         {
-          t: "Hunt the city",
-          d: "Use GPS, the distance meter and the live radar to track the target while other hunters do the same.",
+          t: "Close in",
+          d: "The zone shrinks as the hunt goes on. Use the clues and the live radar to close in while other hunters do the same.",
         },
         {
-          t: "Win the prize pool",
-          d: "The first hunter to crack it takes the pot. The pool is a base prize plus an amount for every ticket sold.",
+          t: "Find the Bounty",
+          d: "The first hunter to find the Bounty takes the pot. The pool is a base prize plus an amount for every ticket sold.",
         },
       ],
+    },
+    gallery: {
+      eyebrow: "Inside the app",
+      title: "See the hunt before you join",
+      sub: "The hunt zone, live clues, the radar and Hunter Connect, straight from the app.",
     },
     features: {
       eyebrow: "Features",
@@ -119,8 +125,8 @@ export const content: Record<Locale, Content> = {
           d: "A base prize plus an amount for every ticket sold, updated live in the app. The more hunters, the bigger the pot.",
         },
         {
-          t: "GPS-based clues",
-          d: "Clues are tied to real places inside the event zone and can include text, images or video.",
+          t: "Clues and a shrinking zone",
+          d: "Photo, audio and text clues drop in real time, and the hunt zone shrinks as the Bounty gets closer.",
         },
         {
           t: "Event updates by push",
@@ -175,7 +181,7 @@ export const content: Record<Locale, Content> = {
       sub: "Download BOUNTY, grab a ticket for the next event and be first to the finish.",
     },
     footer: {
-      tagline: "A real-world city treasure hunt.",
+      tagline: "A real-world city hunt.",
       product: "Product",
       legal: "Legal & support",
       privacy: "Privacy Policy",
@@ -209,9 +215,9 @@ export const content: Record<Locale, Content> = {
     htmlLang: "nl",
     homePath: "/nl",
     meta: {
-      title: "BOUNTY — Jaag door de stad. Win de pot.",
+      title: "BOUNTY — Vind de Bounty. Win de pot.",
       description:
-        "BOUNTY is een schattenjacht in het echt voor iPhone. Koop een ticket, volg GPS-aanwijzingen door de stad, zie andere jagers op een live radar en win de groeiende prijzenpot.",
+        "BOUNTY is een jacht in het echt voor iPhone. Iemand verstopt zich in het zicht: volg live aanwijzingen, blijf binnen de krimpende zone, zie andere jagers op de radar en vind als eerste de Bounty.",
     },
     nav: {
       how: "Hoe het werkt",
@@ -221,12 +227,12 @@ export const content: Record<Locale, Content> = {
       menu: "Menu",
     },
     hero: {
-      eyebrow: "Live stadsschattenjacht · iOS",
-      line1: "Jaag door de stad.",
+      eyebrow: "Nu live · Madrid",
+      line1: "Vind de Bounty.",
       line2: "Win de pot.",
-      sub: "BOUNTY maakt van jouw stad een live spel. Volg GPS-aanwijzingen door een verborgen zone, zie andere jagers op de radar en race om een prijzenpot die groeit met elk verkocht ticket.",
+      sub: "Iemand in jouw stad verstopt zich in het zicht. Volg live aanwijzingen, blijf binnen de krimpende zone en vind als eerste de Bounty. De prijzenpot groeit met elk verkocht ticket.",
       note: "Gratis te downloaden. Een ticket koop je één keer per evenement.",
-      mockupLabel: "Illustratieve app-schermen",
+      mockupLabel: "App-scherm",
     },
     stats: [
       { t: "1 ticket", d: "Eenmalige aankoop per evenement" },
@@ -244,17 +250,22 @@ export const content: Record<Locale, Content> = {
         },
         {
           t: "Ontvang de aanwijzingen",
-          d: "Zodra het evenement live gaat, worden aanwijzingen binnen een afgebakende zone ontgrendeld. Elke aanwijzing brengt je dichter bij het doel.",
+          d: "Zodra de jacht live gaat, verschijnt de zone op je kaart en komen er live aanwijzingen binnen: foto's, audio en tekst.",
         },
         {
-          t: "Jaag door de stad",
-          d: "Gebruik GPS, de afstandsmeter en de live radar om het doel te volgen, terwijl andere jagers hetzelfde doen.",
+          t: "Kom dichterbij",
+          d: "De zone krimpt naarmate de jacht vordert. Gebruik de aanwijzingen en de live radar om dichterbij te komen, terwijl andere jagers hetzelfde doen.",
         },
         {
-          t: "Win de prijzenpot",
-          d: "De eerste jager die het raadsel kraakt, wint de pot. De pot bestaat uit een basisprijs plus een bedrag per verkocht ticket.",
+          t: "Vind de Bounty",
+          d: "De eerste jager die de Bounty vindt, wint de pot. De pot bestaat uit een basisprijs plus een bedrag per verkocht ticket.",
         },
       ],
+    },
+    gallery: {
+      eyebrow: "In de app",
+      title: "Bekijk de jacht voordat je meedoet",
+      sub: "De jachtzone, live aanwijzingen, de radar en Hunter Connect, rechtstreeks uit de app.",
     },
     features: {
       eyebrow: "Functies",
@@ -274,8 +285,8 @@ export const content: Record<Locale, Content> = {
           d: "Een basisprijs plus een bedrag per verkocht ticket, live bijgewerkt in de app. Hoe meer jagers, hoe groter de pot.",
         },
         {
-          t: "GPS-aanwijzingen",
-          d: "Aanwijzingen zijn gekoppeld aan echte plekken binnen de zone en kunnen uit tekst, beeld of video bestaan.",
+          t: "Aanwijzingen en een krimpende zone",
+          d: "Foto-, audio- en tekstaanwijzingen komen live binnen, en de jachtzone krimpt naarmate de Bounty dichterbij komt.",
         },
         {
           t: "Updates via push",
